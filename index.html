@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Expense Tracker</h1>
+
+    <form id="expense-form" novalidate>
+      <label>
+        Description
+        <input type="text" id="description" placeholder="Coffee" />
+      </label>
+
+      <label>
+        Amount
+        <input type="number" id="amount" step="0.01" placeholder="0.00" />
+      </label>
+
+      <label>
+        Category
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Housing">Housing</option>
+          <option value="Fun">Fun</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+
+      <label>
+        Date
+        <input type="date" id="date" />
+      </label>
+
+      <button type="submit" id="add-btn">Add expense</button>
+      <p id="error" class="error" hidden>Please fill in every field with valid values.</p>
+    </form>
+
+    <section>
+      <h2>Expenses</h2>
+      <p id="empty" class="muted">No expenses yet.</p>
+      <!-- Each expense will be a <li> with a delete button using data-id -->
+      <ul id="expense-list"></ul>
+    </section>
+
+    <section>
+      <h2>Totals by category</h2>
+      <ul id="category-totals"></ul>
+      <p class="grand">Grand total: <strong id="grand-total">$0.00</strong></p>
+    </section>
+
+    <button type="button" id="clear-all" class="secondary">Clear all</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
